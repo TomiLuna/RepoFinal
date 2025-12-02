@@ -8,6 +8,10 @@ public class DemoColision {
 public boolean ColisionZombieBala (Zombie z , Bala b){
     if (z.getX()-(z.getAncho()/2) <= b.getX() + (b.getAncho()/2) && z.getY() == b.getY ()) //verifico la posicion de bala y de zombie
 
+    zombie.getImpactos=zombie.impactos+1
+        if (zombie.getImpactos=2)
+            zombie=null
+             
     return true;
     
     else 
@@ -40,6 +44,20 @@ public boolean ColisionZombieNuez (Zombie z, Nuez n) {
 public boolean ColisionZombieRergalo (Zombie z, Regalo r) {
 
     if (z.getX()-(z.getAncho()/2) <= r.getX() + (r.getAncho()/2) && z.getY() == r.getY ())  //verifico la posicion de Regalo y de Zombie
+
+    for (int i = 0; i < Zombie.length; i++) {
+        Zombie[i] = null;
+    }
+
+    for (int u = 0; u < Planta1.length; u++) {
+        planta1[u] = null;
+    }
+
+    for (int n = 0; n < Nuez.length; n++){
+        Nuez[n] = null
+    }
+
+    entorno.escribirTexto("PERDISTE", 50, 50);
     
     return true;
 

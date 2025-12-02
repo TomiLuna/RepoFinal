@@ -40,11 +40,12 @@ public class Juego extends InterfaceJuego
 		}
 		//this.bala = new Bala(x, y, 40, 40);
 		this.zombie = new Zombie [3];
-		for(int i = 0; i< zombie.length; i++) {
-			int x = 850 + i * 100; // zombie arranca desde fuera de la pantalla
-			int y = 200 + (i % 3) *100; //uno por fila
-			this.zombie[i]= new Zombie (x, y, 40, 40, false, "zombie.gif");
-		}
+		while (segundos % 13 == 0) // cada 13 segundos genero un nuevo zombie 
+			for(int i = 0; i< zombie.length; i++) {
+				int x = 850 + i * 100; // zombie arranca desde fuera de la pantalla
+				int y = 200 + (i % 3) *100; //uno por fila
+				this.zombie[i]= new Zombie (x, y, 40, 40, false, "zombie.gif");
+			}
 		this.cartas = new Carta[] {
 				new Carta(600, 50, 60, 80, "zombie",null,false),
 				new Carta(100, 50, 60 ,80, "planta", null,false),
@@ -56,6 +57,11 @@ public class Juego extends InterfaceJuego
 		// Inicia el juego!
 		this.entorno.iniciar();
 	}
+		public class Tiempo extends InterfaceJuego
+		private Entorno entorno;
+		int horas;
+		int minutos;
+		int segundos;
 
 	/**
 	 * Durante el juego, el método tick() será ejecutado en cada instante y 
@@ -76,18 +82,73 @@ public class Juego extends InterfaceJuego
 				regalos[i].dibujar(entorno);
 			}
 		}
+
+		for (int i=0; i<Carta.length; i++){
+
+			if (entorno.sePresionoBoton(entorno.BOTON_IZQUIERDO)&& this.cursorDentro(Carta[i], entorno.mouseX(), entorno.mouseY()))
+			}
+			Carta[i].seleccionada=true;
+
+		for (int i=0; i < Carta.length; i++){
+			if (entorno.sePresionoBoton(entorno.BOTON_IZQUIERDO)&& !this.cursorDentro(Carta[i], entorno.mouseX(), entorno.mouseY()))
+				Carta[i].seleccionada=false;
+
+
+		for (int i=0;i<Carta.length;i++) {
+			if(entorno.estaPresionado(entorno.BOTON_IZQUIERDO) && Carta[i].seleccionada)
+			{
+				Carta[i].getX= entorno.mouseX();
+				Carta[i].getY= entorno.mouseY();
+			}
+
+		}
+	
+		}
+
+		int sec= entorno.tiempo()/1000;
+		segundos= sec%60;
+		int min = sec/60;
+		minutos= min%60;
+		int hor= min/60;
+		horas = hor%60;
+
+
+		for(int i=0; i<Planta1.length;i++){
+
+			if(entorno.sePresionoBoton(entorno.BOTON_IZQUIERDO)&& this.cursorDentro(Planta1[i], entorno.mouseX(), entorno.mouseY()))
+				Planta1.getSeleccionada=true;
+			if (Planta1.getSeleccionada=true)
+				if (entorno.estaPresionada('W') && casilla){  //falta una condicion que verifique si la casilla esta ocupada 
+					planta1.moverseArriba(); 
+					}
+				if (entorno.estaPresionada('A')) {
+					personaje.moverseIzquierda();	
+					}
+		
+				if (entorno.estaPresionada('S')) {
+					personaje.moverseAbajo();	
+					}	
+		
+				if (entorno.estaPresionada('D')) {
+					personaje.moverseDerecha();	
+					}
+
+
+		}
+
+
+
 		for (int i = 0; i < zombie.length; i++) {
 		    if (zombie[i] != null) {       // primero verificás que exista
 		        zombie[i].dibujar(entorno); // lo dibujás
 		        zombie[i].mover();          // lo movés
 		        
+
 		        if (bala != null && colision.ColisionZombieBala(zombie[i], bala)) {
 		            zombie[i] = null; // zombie eliminado
 		    }
 				
 			
-				//if (DemoColision(ColisionZombieRergalo)=true){
-					//terminar juego e imprimir "Perdiste"
 
 
 			}	

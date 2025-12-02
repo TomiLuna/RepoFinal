@@ -32,4 +32,21 @@ public class Planta1 {
 	    public double getAlto() {return alto; }
 		public boolean getSeleccionada() {return seleccionada;}
 
+		public void moverseArriba() {
+		this.area.y -= 80;
+		}
+	
+		public void moverseAbajo() {
+		this.area.y += 80;
+		}
+	
+		public void moverseDerecha() {
+		this.area.x += 80;
+		}
+	
+		public void moverseIzquierda() {
+		this.area.x -= 80;
+		}
+	
+
 }

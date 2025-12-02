@@ -14,7 +14,7 @@ public class Zombie {
 	private int direccion;
 	private boolean seleccionada;
 	private Image imagen;
-	
+	private int impactos; 
 	
 
 	public Zombie (int x, int y, int ancho, int alto, boolean seleccionada, String archivo) {
@@ -25,6 +25,7 @@ public class Zombie {
 		this.alto = alto;
 		this.seleccionada=seleccionada;
 		this.direccion = direccion;
+		this.impactos = impactos;
 
 		imagen= Herramientas.cargarImagen(archivo);
 	}
@@ -68,6 +69,14 @@ public class Zombie {
 	
 	public boolean getSeleccionada(){
 		return seleccionada;
+	}
+
+	public int getImpactos() {
+		return impactos;
+	}
+
+	public void setImpactos(int x) {
+		this.x = impactos;
 	}
 
 	public void dibujar(Entorno entorno) {
